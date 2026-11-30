@@ -289,7 +289,14 @@ export const projects: Project[] = [
       src: "/assets/videos/animal-tour-hyde-park-london-2025.mp4",
       title: "Animal Tour Hyde Park London animation"
     },
-    gallery: [],
+    gallery: [
+      { src: "/assets/web/animal-tour-process-tour-prototype.webp", alt: "Animal Tour hanging guide and map prototype", layout: "half", sectionHeading: "Process" },
+      { src: "/assets/web/animal-tour-process-guide-layouts.webp", alt: "Animal Tour bird, dog, squirrel, and human guide layouts", layout: "half" },
+      { src: "/assets/web/animal-tour-process-squirrel-guide.webp", alt: "Animal Tour squirrel guide spread", layout: "half" },
+      { src: "/assets/web/animal-tour-process-park-references.webp", alt: "Hyde Park field photography and references", layout: "half" },
+      { src: "/assets/web/animal-tour-process-color-studies.webp", alt: "Animal Tour color studies from park photography", layout: "half" },
+      { src: "/assets/web/animal-tour-process-route-map.webp", alt: "Hyde Park animal route map and tour symbols", layout: "half" }
+    ],
     sections: [],
     videoSection: {
       hideIntro: true
