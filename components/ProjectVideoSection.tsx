@@ -13,7 +13,14 @@ export function ProjectVideoSection({ videos, section }: ProjectVideoSectionProp
 
   return (
     <section className={hideIntro ? "pt-16" : "mx-auto max-w-[1800px] px-5 pt-24 sm:px-8 lg:px-12"}>
-      <div className={hideIntro ? "" : "border-t border-rule pt-10"}>
+      {section?.sectionHeading ? (
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-8 lg:px-12">
+          <div className="border-t border-rule pt-8">
+            <h2 className="text-2xl font-normal leading-tight sm:text-3xl">{section.sectionHeading}</h2>
+          </div>
+        </div>
+      ) : null}
+      <div className={hideIntro ? (section?.sectionHeading ? "mt-8" : "") : "border-t border-rule pt-10"}>
         {hideIntro ? null : (
           <div className="grid gap-6 md:grid-cols-[0.65fr_1.35fr]">
             <p className="text-[12px] font-medium uppercase leading-none text-muted">{section?.eyebrow ?? "Motion"}</p>

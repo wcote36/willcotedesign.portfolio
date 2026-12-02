@@ -4,6 +4,9 @@ export type ProjectImage = {
   caption?: string;
   layout?: "full" | "half" | "third";
   sectionHeading?: string;
+  fit?: "contain" | "cover";
+  objectPosition?: string;
+  galleryZoom?: number;
 };
 
 export type ProjectVideo = {
@@ -16,6 +19,7 @@ export type ProjectVideoSection = {
   title?: string;
   body?: string;
   hideIntro?: boolean;
+  sectionHeading?: string;
 };
 
 export type ProjectSection = {
@@ -290,16 +294,15 @@ export const projects: Project[] = [
       title: "Animal Tour Hyde Park London animation"
     },
     gallery: [
-      { src: "/assets/web/animal-tour-process-tour-prototype.webp", alt: "Animal Tour hanging guide and map prototype", layout: "half", sectionHeading: "Process" },
-      { src: "/assets/web/animal-tour-process-guide-layouts.webp", alt: "Animal Tour bird, dog, squirrel, and human guide layouts", layout: "half" },
+      { src: "/assets/web/animal-tour-process-guide-layouts.webp", alt: "Animal Tour bird, dog, squirrel, and human guide layouts", layout: "half", sectionHeading: "Process" },
       { src: "/assets/web/animal-tour-process-squirrel-guide.webp", alt: "Animal Tour squirrel guide spread", layout: "half" },
       { src: "/assets/web/animal-tour-process-park-references.webp", alt: "Hyde Park field photography and references", layout: "half" },
-      { src: "/assets/web/animal-tour-process-color-studies.webp", alt: "Animal Tour color studies from park photography", layout: "half" },
       { src: "/assets/web/animal-tour-process-route-map.webp", alt: "Hyde Park animal route map and tour symbols", layout: "half" }
     ],
     sections: [],
     videoSection: {
-      hideIntro: true
+      hideIntro: true,
+      sectionHeading: "Final"
     },
     videos: [
       {
@@ -309,6 +312,16 @@ export const projects: Project[] = [
     ],
     afterVideos: [
       {
+        src: "/assets/web/animal-tour-final-quote-spread-1.webp",
+        alt: "Animal Tour spread with green and blue park photographs and quotes",
+        layout: "half"
+      },
+      {
+        src: "/assets/web/animal-tour-final-quote-spread-2.webp",
+        alt: "Animal Tour spread with orange and pink park photographs and quotes",
+        layout: "half"
+      },
+      {
         src: "/assets/web/animal-tour-hyde-park-book-layout.jpg",
         alt: "Animal Tour Hyde Park book layout",
         layout: "full"
@@ -317,42 +330,81 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    title: "Selected Studies",
-    slug: "selected-studies",
-    category: "Printmaking / Painting",
-    year: "2023-2025",
-    client: "Various",
-    role: "Printmaking, oil painting, composition",
-    tools: ["Linocut", "Oil paint", "Paper", "Canvas"],
-    duration: "Ongoing",
+    title: "Unreproducibility",
+    slug: "unreproducibility",
+    category: "Editorial / Book Design",
+    year: "2025/2026",
+    client: "University of Connecticut",
+    role: "Concept, photography, illustration, book design",
+    tools: ["Photography", "Illustration"],
+    duration: "Course brief",
     description:
-      "A focused pair of tactile studies across printmaking and oil painting. These pieces show hand, material, and image-making range outside the core identity and editorial systems.",
+      "A UConn brief completed during my time at Central Saint Martins asked us to make something no one else could reproduce. I chose my own facial expressions, pairing photographs and drawings in a book.",
+    problem:
+      "Make something that no one else could reproduce.",
+    solution:
+      "I used my own facial expressions as the source, then paired photographs with drawings to show how each expression changes in translation.",
     cover: {
-      src: "/assets/web/sunblock-print.jpg",
-      alt: "Sun Print"
+      src: "/assets/web/unreproducibility-cover.webp",
+      alt: "Open Unreproducibility book with a photographed face and drawn expression",
+      fit: "cover"
     },
     gallery: [
       {
-        src: "/assets/web/sunblock-print.jpg",
-        alt: "Sun Print",
-        caption: "Sun Print",
+        src: "/assets/web/unreproducibility-sour-layout.webp",
+        alt: "Sour taste editorial layout with yellow expression illustrations",
+        layout: "half",
+        sectionHeading: "Process"
+      },
+      {
+        src: "/assets/web/unreproducibility-after-taste-layout.webp",
+        alt: "The After Taste editorial layout with a red facial expression",
         layout: "half"
       },
       {
-        src: "/assets/web/still-life-red.jpg",
-        alt: "Skull Oil Painting",
-        caption: "Skull Oil Painting",
+        src: "/assets/web/unreproducibility-expression-layout.webp",
+        alt: "Sour, hot, and cold facial expression studies",
         layout: "half"
-      }
-    ],
-    sections: [
+      },
       {
-        eyebrow: "Studies",
-        title: "Material studies in print and paint.",
-        body:
-          "The remaining selected studies focus on tactile process: a sun print and a skull oil painting, both kept separate from the more system-driven portfolio projects."
+        src: "/assets/web/unreproducibility-book-spread.webp",
+        alt: "Unreproducibility book fanned open to a colorful illustrated spread",
+        layout: "half",
+        fit: "cover"
+      },
+      {
+        src: "/assets/web/unreproducibility-taste-contact-sheet.webp",
+        alt: "Taste book contact sheet showing the complete sequence of editorial spreads",
+        layout: "full"
+      },
+      {
+        src: "/assets/web/unreproducibility-etching-film-page-2.webp",
+        alt: "Expression drawings above the two source portraits from page two of the etching film",
+        layout: "half",
+        sectionHeading: "Final"
+      },
+      {
+        src: "/assets/web/unreproducibility-gray-cover.webp",
+        alt: "Gray translucent Unreproducibility book cover with spiral binding",
+        layout: "half",
+        fit: "contain",
+        galleryZoom: 1.2
+      },
+      {
+        src: "/assets/web/unreproducibility-cover.webp",
+        alt: "Open Unreproducibility book with a photographed face and drawn expression",
+        layout: "half",
+        fit: "cover"
+      },
+      {
+        src: "/assets/web/unreproducibility-book-cover.webp",
+        alt: "Blue translucent cover of the Unreproducibility book",
+        layout: "half",
+        fit: "cover",
+        objectPosition: "center 60%"
       }
     ],
+    sections: [],
     featured: true
   }
 ];
@@ -362,5 +414,16 @@ export function getProject(slug: string) {
 }
 
 export function getFeaturedProjects() {
-  return projects.filter((project) => project.featured);
+  const order = [
+    "digital-third-spaces",
+    "pro-skills-basketball",
+    "purple-house",
+    "animal-tour-hyde-park-london",
+    "unreproducibility",
+    "prost-identity-system"
+  ];
+
+  return projects
+    .filter((project) => project.featured)
+    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }

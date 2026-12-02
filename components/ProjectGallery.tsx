@@ -73,7 +73,8 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
                   quality={100}
                   unoptimized
                   sizes={image.layout === "full" ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-                  className="object-contain transition duration-300 ease-out group-hover:scale-[1.015] group-hover:brightness-[1.03]"
+                  style={{ objectPosition: image.objectPosition, scale: image.galleryZoom }}
+                  className={`${image.fit === "cover" ? "object-cover" : "object-contain"} transition duration-300 ease-out group-hover:scale-[1.015] group-hover:brightness-[1.03]`}
                 />
               </button>
               {image.caption ? (

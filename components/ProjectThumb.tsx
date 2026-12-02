@@ -29,7 +29,7 @@ export function ProjectThumb({ project, priority = false }: ProjectThumbProps) {
             fill
             priority={priority}
             sizes="(min-width: 1024px) 46vw, (min-width: 768px) 45vw, 100vw"
-            className="object-contain transition duration-300 ease-out group-hover:scale-[1.025] group-hover:brightness-[1.04]"
+            className={`${project.cover.fit === "cover" ? "object-cover" : "object-contain"} transition duration-300 ease-out group-hover:scale-[1.025] group-hover:brightness-[1.04]`}
           />
         )}
       </div>
